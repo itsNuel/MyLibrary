@@ -1,0 +1,26 @@
+@model MyLibrary.Models.Book
+
+<div class="container mt-4">
+    <h2>Edit Book Details</h2>
+    <form asp-action="Edit" method="post">
+        <input type="hidden" asp-for="Id" />
+        <div class="mb-3">
+            <label asp-for="Title" class="form-label">Book Title</label>
+            <input asp-for="Title" class="form-control" required />
+        </div>
+        <div class="mb-3">
+            <label asp-for="Author" class="form-label">Author</label>
+            <input asp-for="Author" class="form-control" required />
+        </div>
+        <div class="mb-3">
+            <label asp-for="Genre" class="form-label">Genre</label>
+            <input asp-for="Genre" class="form-control" required />
+        </div>
+        <div class="mb-3">
+            <label asp-for="Price" class="form-label">Price</label>
+            <input asp-for="Price" type="number" step="0.01" class="form-control" required />
+        </div>
+        <button type="submit" class="btn btn-primary">Update Details</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>

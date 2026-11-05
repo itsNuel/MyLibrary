@@ -1,0 +1,24 @@
+@model MyLibrary.Models.Borrowing
+
+<h1>Record a Borrowing</h1>
+
+<form asp-action="Create" method="post">
+    <div class="mb-3">
+        <label asp-for="StudentId" class="form-label">Student</label>
+        <select asp-for="StudentId" asp-items="ViewBag.StudentId" class="form-select">
+            <option value="">-- Select a student --</option>
+        </select>
+        <span asp-validation-for="StudentId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="BookId" class="form-label">Book</label>
+        <select asp-for="BookId" asp-items="ViewBag.BookId" class="form-select">
+            <option value="">-- Select a book --</option>
+        </select>
+        <span asp-validation-for="BookId" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Record Borrowing</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

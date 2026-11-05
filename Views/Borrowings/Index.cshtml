@@ -1,0 +1,37 @@
+@model IEnumerable<MyLibrary.Models.Borrowing>
+
+<h1>Borrowings</h1>
+<a asp-action="Create" class="btn btn-success mb-3">Record a Borrowing</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Student</th>
+            <th>Book</th>
+            <th>Borrowed</th>
+            <th>Returned</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var borrowing in Model)
+        {
+            <tr>
+                <td>@borrowing.Student.FirstName @borrowing.Student.LastName</td>
+                <td>@borrowing.Book.Title</td>
+                <td>@borrowing.BorrowDate.ToString("d")</td>
+                <td>
+                    @(borrowing.ReturnDate?.ToString("d") ?? "Not returned")
+                </td>
+                <td>
+                    @if (borrowing.ReturnDate == null)
+                    {
+                        <form asp-action="Return" asp-route-id="@borrowing.BorrowingId" method="post">
+                            <button type="submit" class="btn btn-success btn-sm">Return</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

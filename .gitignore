@@ -1,0 +1,9 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# Local SQLite database and journal files
+library.db
+library.db-*

@@ -1,0 +1,49 @@
+@model IEnumerable<MyLibrary.Models.Student>
+
+<h1>Students</h1>
+
+<a asp-action="Create" class="btn btn-success mb-3">Add Student</a>
+
+@if (TempData["ErrorMessage"] is string errorMessage)
+{
+    <div class="alert alert-warning">@errorMessage</div>
+}
+
+<table id="studentsTable" class="table table-striped">
+    <thead>
+        <tr>
+            <th>First name</th>
+            <th>Last name</th>
+            <th>Email</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var student in Model)
+        {
+            <tr>
+                <td>@student.FirstName</td>
+                <td>@student.LastName</td>
+                <td>@student.Email</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@student.StudentId" class="btn btn-primary btn-sm">Edit</a>
+                    |
+                    <a asp-action="DeleteConfirmation" asp-route-id="@student.StudentId"
+                       class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@section Scripts {
+    <script>
+        $(function () {
+            $('#studentsTable').DataTable({
+                columnDefs: [
+                    { orderable: false, searchable: false, targets: 3 }
+                ]
+            });
+        });
+    </script>
+}
