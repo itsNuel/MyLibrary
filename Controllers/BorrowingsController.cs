@@ -3,6 +3,7 @@ using MyLibrary.Models;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using MyLibrary.ViewModels;
 using MyLibrary.Data;
 
 namespace MyLibrary.Controllers
@@ -42,32 +43,49 @@ namespace MyLibrary.Controllers
         [HttpGet]
         public async Task<IActionResult> Create()
         {
-            await LoadOptions();
-            return View();
+            var model = new BorrowingFormViewModel();
+            await LoadOptionsAsync(model);
+            return View(model);
         }
 
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(Borrowing borrowing)
+        public async Task<IActionResult> Create(BorrowingFormViewModel model)
         {
-            if (!await _context.Students.AnyAsync(student => student.StudentId == borrowing.StudentId))
+            if (model.StudentId != null &&
+                !await _context.Students.AnyAsync(student => student.StudentId == model.StudentId))
             {
-                ModelState.AddModelError(nameof(borrowing.StudentId), "Select a valid student.");
+                ModelState.AddModelError(nameof(model.StudentId), "Select a valid student.");
             }
 
-            if (!await _context.Books.AnyAsync(book => book.Id == borrowing.BookId))
+            if (model.BookId != null)
             {
-                ModelState.AddModelError(nameof(borrowing.BookId), "Select a valid book.");
+                if (!await _context.Books.AnyAsync(book => book.Id == model.BookId))
+                {
+                    ModelState.AddModelError(nameof(model.BookId), "Select a valid book.");
+                }
+                else if (await _context.Borrowings.AnyAsync(borrowing =>
+                    borrowing.BookId == model.BookId && borrowing.ReturnDate == null))
+                {
+                    ModelState.AddModelError(nameof(model.BookId),
+                        "This book is already borrowed and has not been returned yet.");
+                }
             }
 
             if (!ModelState.IsValid)
             {
-                await LoadOptions();
-                return View(borrowing);
+                await LoadOptionsAsync(model);
+                return View(model);
             }
 
-            borrowing.BorrowDate = DateTime.Now;
+            var borrowing = new Borrowing
+            {
+                StudentId = model.StudentId!.Value,
+                BookId = model.BookId!.Value,
+                BorrowDate = DateTime.Now
+            };
+
             _context.Borrowings.Add(borrowing);
             await _context.SaveChangesAsync();
 
@@ -76,23 +94,28 @@ namespace MyLibrary.Controllers
 
 
 
-        private async Task LoadOptions()
+        private async Task LoadOptionsAsync(BorrowingFormViewModel model)
         {
-            var students = await _context.Students
-                .Select(student => new
+            model.Students = await _context.Students
+                .OrderBy(student => student.LastName)
+                .ThenBy(student => student.FirstName)
+                .Select(student => new SelectListItem
                 {
-                    student.StudentId,
-                    Name = student.FirstName + " " + student.LastName
+                    Value = student.StudentId.ToString(),
+                    Text = student.FirstName + " " + student.LastName
                 })
                 .ToListAsync();
 
-            ViewBag.StudentId = new SelectList(students, "StudentId", "Name");
-
-            var books = await _context.Books
-                .Select(book => new { book.Id, book.Title })
+            model.Books = await _context.Books
+                .Where(book => !_context.Borrowings.Any(borrowing =>
+                    borrowing.BookId == book.Id && borrowing.ReturnDate == null))
+                .OrderBy(book => book.Title)
+                .Select(book => new SelectListItem
+                {
+                    Value = book.Id.ToString(),
+                    Text = book.Title
+                })
                 .ToListAsync();
-
-            ViewBag.BookId = new SelectList(books, "Id", "Title");
         }
 
         public async Task<IActionResult> Index()
