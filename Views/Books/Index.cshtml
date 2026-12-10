@@ -6,6 +6,11 @@
     {
         <a asp-action="Create" class="btn btn-success mb-3">Add New Book</a>
     }
+    
+    @if (TempData["ErrorMessage"] is string errorMessage)
+    {
+        <div class="alert alert-warning">@errorMessage</div>
+    }
 
     <table class="table table-bordered table-striped">
         <thead>
@@ -41,9 +46,9 @@
                                 <button type="submit" class="btn btn-danger btn-sm">Delete</button>
                             </form>
                         </td>
-                    }    
-                    </tr>
-                }
-            </tbody>
-        </table>
-    </div>
+                    }
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -167,6 +167,18 @@ namespace MyLibrary.Controllers
                 return NotFound();
             }
 
+            var hasBorrowings = await _context.Borrowings
+                .AnyAsync(borrowing => borrowing.BookId == id);
+
+            if (hasBorrowings)
+            {
+                TempData["ErrorMessage"] =
+                    $"\"{book.Title}\" cannot be deleted because it has borrowing history.";
+
+                return RedirectToAction(nameof(Index));
+            }
+
+
             _context.Books.Remove(book);
             await _context.SaveChangesAsync();
 
