@@ -2,7 +2,10 @@
 
 <h1>Students</h1>
 
-<a asp-action="Create" class="btn btn-success mb-3">Add Student</a>
+@if (User.IsInRole("Admin"))
+{
+    <a asp-action="Create" class="btn btn-success mb-3">Add Student</a>
+}
 
 @if (TempData["ErrorMessage"] is string errorMessage)
 {
@@ -15,7 +18,10 @@
             <th>First name</th>
             <th>Last name</th>
             <th>Email</th>
-            <th>Actions</th>
+            @if (User.IsInRole("Admin"))
+            {
+                <th class="actions-column">Actions</th>
+            }
         </tr>
     </thead>
     <tbody>
@@ -25,12 +31,15 @@
                 <td>@student.FirstName</td>
                 <td>@student.LastName</td>
                 <td>@student.Email</td>
-                <td>
-                    <a asp-action="Edit" asp-route-id="@student.StudentId" class="btn btn-primary btn-sm">Edit</a>
-                    |
-                    <a asp-action="DeleteConfirmation" asp-route-id="@student.StudentId"
-                       class="btn btn-danger btn-sm">Delete</a>
-                </td>
+                @if (User.IsInRole("Admin"))
+                {
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@student.StudentId" class="btn btn-primary btn-sm">Edit</a>
+                        |
+                        <a asp-action="DeleteConfirmation" asp-route-id="@student.StudentId"
+                           class="btn btn-danger btn-sm">Delete</a>
+                    </td>
+                }
             </tr>
         }
     </tbody>
@@ -41,7 +50,7 @@
         $(function () {
             $('#studentsTable').DataTable({
                 columnDefs: [
-                    { orderable: false, searchable: false, targets: 3 }
+                    { orderable: false, searchable: false, targets: 'actions-column' }
                 ]
             });
         });

@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using MyLibrary.Data;
@@ -6,6 +7,7 @@ using MyLibrary.Models;
 
 namespace MyLibrary.Controllers
 {
+    [Authorize(Roles = "Admin,Staff")]
     public class StudentsController : Controller
     {
         private readonly LibraryContext _context;
@@ -20,6 +22,7 @@ namespace MyLibrary.Controllers
             return View(await _context.Students.ToListAsync());
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpGet]
         public async Task<IActionResult> Edit(int id)
         {
@@ -33,7 +36,7 @@ namespace MyLibrary.Controllers
             return View(student);
         }
 
-
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(Student student)
@@ -60,12 +63,14 @@ namespace MyLibrary.Controllers
         }
 
 
+        [Authorize(Roles = "Admin")]
         [HttpGet]
         public IActionResult Create()
         {
             return View();
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(Student student)
@@ -80,7 +85,7 @@ namespace MyLibrary.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-
+        [Authorize(Roles = "Admin")]
         [HttpGet]
         public async Task<IActionResult> DeleteConfirmation(int id)
         {
@@ -97,7 +102,7 @@ namespace MyLibrary.Controllers
            return View("Delete", student);
         }
 
-
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Delete(int id)

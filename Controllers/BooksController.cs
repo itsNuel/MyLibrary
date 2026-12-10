@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using MyLibrary.Data;
@@ -5,6 +6,7 @@ using MyLibrary.Models;
 
 namespace MyLibrary.Controllers
 {
+    [Authorize(Roles = "Admin,Staff")]
     public class BooksController : Controller
     {
         /*   private static List<Book> _books = new List<Book>
@@ -27,6 +29,7 @@ namespace MyLibrary.Controllers
         }
 
 
+        [Authorize(Roles = "Admin")]
         [HttpGet]
         public IActionResult Create()
         {
@@ -34,6 +37,7 @@ namespace MyLibrary.Controllers
         }
 
 
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(Book newBook)
@@ -73,7 +77,7 @@ namespace MyLibrary.Controllers
               if (bookToEdit == null) return NotFound();
               return View(bookToEdit);
           } */
-
+        [Authorize(Roles = "Admin")]
         [HttpGet]
         public async Task<IActionResult> Edit(int id)
         {
@@ -105,7 +109,7 @@ namespace MyLibrary.Controllers
              return RedirectToAction("Index");
          } */
 
-
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(Book updatedBook)
@@ -151,7 +155,7 @@ namespace MyLibrary.Controllers
             }
             return RedirectToAction("Index");
         } */
-
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Delete(int id)

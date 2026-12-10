@@ -2,7 +2,10 @@
 
 <div class="container mt-4">
     <h2>Library Books</h2>
-    <a asp-action="Create" class="btn btn-success mb-3">Add New Book</a>
+    @if (User.IsInRole("Admin"))
+    {
+        <a asp-action="Create" class="btn btn-success mb-3">Add New Book</a>
+    }
 
     <table class="table table-bordered table-striped">
         <thead>
@@ -11,7 +14,10 @@
                 <th>Author</th>
                 <th>Genre</th>
                 <th>Price</th>
-                <th>Actions</th>
+                @if (User.IsInRole("Admin"))
+                {
+                    <th>Actions</th>
+                }
             </tr>
         </thead>
         <tbody>
@@ -22,17 +28,22 @@
                     <td>@item.Author</td>
                     <td>@item.Genre</td>
                     <td>$@item.Price.ToString("F2")</td>
-                    <td>
-                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-primary btn-sm">Edit</a> |
+                    
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <td>
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-primary btn-sm">Edit</a> |
                         
-                        @*  <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm" onclick="return confirm('Delete this book?');">Delete</a> *@
+                            @*  <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm" onclick="return confirm('Delete this book?');">Delete</a> *@
                        
-                        <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline" onsubmit="return confirm('Delete this book?');">
-                            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
-                        </form>
-                    </td>   
-                </tr>
-            }
-        </tbody>
-    </table>
-</div>
+                            <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline"
+                                  onsubmit="return confirm('Delete this book?');">
+                                <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                            </form>
+                        </td>
+                    }    
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>

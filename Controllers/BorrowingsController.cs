@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using MyLibrary.Models;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.AspNetCore.Mvc;
@@ -6,6 +7,7 @@ using MyLibrary.Data;
 
 namespace MyLibrary.Controllers
 {
+    [Authorize(Roles = "Admin,Staff")]
     public class BorrowingsController : Controller
     {
         private readonly LibraryContext _context;

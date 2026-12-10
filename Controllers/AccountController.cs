@@ -54,6 +54,14 @@ namespace MyLibrary.Controllers
             return View(model);
         }
 
+        [HttpGet]
+        [Authorize]
+        public IActionResult AccessDenied()
+        {
+            Response.StatusCode = StatusCodes.Status403Forbidden;
+            return View();
+        }
+
         [HttpPost]
         [Authorize]
         [ValidateAntiForgeryToken]
