@@ -17,6 +17,12 @@ builder.Services.AddIdentity<ApplicationUser, IdentityRole>()
     .AddDefaultTokenProviders();
 
 var app = builder.Build();
+await IdentitySeeder.SeedRolesAsync(app.Services);
+
+if (app.Environment.IsDevelopment())
+{
+    await IdentitySeeder.SeedUsersAsync(app.Services, app.Configuration);
+}
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
