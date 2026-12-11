@@ -1,3 +1,4 @@
+using MyLibrary.Services;
 using Microsoft.AspNetCore.Identity;
 using MyLibrary.Models;
 using Microsoft.EntityFrameworkCore;
@@ -14,7 +15,8 @@ options.UseSqlite(builder.Configuration.GetConnectionString("LibraryDatabase")) 
 
 builder.Services.AddIdentity<ApplicationUser, IdentityRole>()
     .AddEntityFrameworkStores<LibraryContext>()
-    .AddDefaultTokenProviders();
+    .AddDefaultTokenProviders()
+    .AddClaimsPrincipalFactory<ApplicationUserClaimsPrincipalFactory>();
 
 var app = builder.Build();
 await IdentitySeeder.SeedRolesAsync(app.Services);

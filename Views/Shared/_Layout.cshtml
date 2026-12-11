@@ -47,7 +47,12 @@
                         @if (User.Identity?.IsAuthenticated == true)
                         {
                             <li class="nav-item">
-                                <span class="nav-link text-dark">Hello, @User.Identity.Name</span>
+                                <a class="nav-link text-dark" asp-controller="Profile" asp-action="Index"
+                                   title="My profile">
+                                    Hello,
+                                    @(User.FindFirst(MyLibrary.Services.ApplicationUserClaimsPrincipalFactory.FirstNameClaimType)?.Value
+                                    ?? User.Identity.Name)
+                                </a>
                             </li>
                             <li class="nav-item">
                                 <form asp-controller="Account" asp-action="Logout" method="post">
