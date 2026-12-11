@@ -6,13 +6,13 @@
     {
         <a asp-action="Create" class="btn btn-success mb-3">Add New Book</a>
     }
-    
+
     @if (TempData["ErrorMessage"] is string errorMessage)
     {
         <div class="alert alert-warning">@errorMessage</div>
     }
 
-    <table class="table table-bordered table-striped">
+    <table class="table table-bordered table-striped js-datatable">
         <thead>
             <tr>
                 <th>Title</th>
@@ -21,7 +21,7 @@
                 <th>Price</th>
                 @if (User.IsInRole("Admin"))
                 {
-                    <th>Actions</th>
+                    <th class="actions-column">Actions</th>
                 }
             </tr>
         </thead>
