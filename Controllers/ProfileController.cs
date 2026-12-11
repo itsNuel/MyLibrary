@@ -87,5 +87,51 @@ namespace MyLibrary.Controllers
             TempData["SuccessMessage"] = "Your profile has been updated.";
             return RedirectToAction(nameof(Index));
         }
+
+        [HttpGet]
+        public IActionResult ChangePassword()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ChangePassword(ChangePasswordViewModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+
+            var user = await _userManager.GetUserAsync(User);
+
+            if (user == null)
+            {
+                return Challenge();
+            }
+
+            var result = await _userManager.ChangePasswordAsync(
+                user, model.CurrentPassword, model.NewPassword);
+
+            if (!result.Succeeded)
+            {
+                foreach (var error in result.Errors)
+                {
+                    // A wrong current password belongs to that field; every other rule is about the new password.
+                    var field = error.Code == "PasswordMismatch"
+                        ? nameof(model.CurrentPassword)
+                        : nameof(model.NewPassword);
+
+                    ModelState.AddModelError(field, error.Description);
+                }
+
+                return View(model);
+            }
+
+            await _signInManager.RefreshSignInAsync(user);
+
+            TempData["SuccessMessage"] = "Your password has been changed.";
+            return RedirectToAction(nameof(Index));
+        }
     }
 }
