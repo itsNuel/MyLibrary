@@ -39,7 +39,10 @@
                 <td>
                     @if (borrowing.ReturnDate == null)
                     {
-                        <form asp-action="Return" asp-route-id="@borrowing.BorrowingId" method="post">
+                        <form asp-action="Return" asp-route-id="@borrowing.BorrowingId" method="post"
+                              data-confirm="Mark &quot;@borrowing.Book.Title&quot; as returned by @borrowing.Student.FirstName @borrowing.Student.LastName?"
+                              data-confirm-title="Return book" data-confirm-button="Mark as returned"
+                              data-confirm-class="btn-success">
                             <button type="submit" class="btn btn-success btn-sm">Return</button>
                         </form>
                     }
