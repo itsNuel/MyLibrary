@@ -1,7 +1,10 @@
 @model IEnumerable<MyLibrary.Models.Book>
+@{
+    ViewData["Title"] = "Library Books";
+}
 
 <div class="container mt-4">
-    <h2>Library Books</h2>
+    <h2>@ViewData["Title"]</h2>
     @if (User.IsInRole("Admin"))
     {
         <a asp-action="Create" class="btn btn-success mb-3">Add New Book</a>

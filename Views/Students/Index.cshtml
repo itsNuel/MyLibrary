@@ -1,6 +1,9 @@
 @model IEnumerable<MyLibrary.Models.Student>
+@{
+    ViewData["Title"] = "Students";
+}
 
-<h1>Students</h1>
+<h1>@ViewData["Title"]</h1>
 
 @if (User.IsInRole("Admin"))
 {
