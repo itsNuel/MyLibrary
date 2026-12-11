@@ -1,16 +1,20 @@
 @model IEnumerable<MyLibrary.Models.Borrowing>
 
+@{
+    ViewData["Title"] = "Borrowings";
+}
+
 <h1>Borrowings</h1>
 <a asp-action="Create" class="btn btn-success mb-3">Record a Borrowing</a>
 
-<table class="table table-striped">
+<table class="table table-striped js-datatable" data-order='[[2, "desc"]]'>
     <thead>
         <tr>
             <th>Student</th>
             <th>Book</th>
             <th>Borrowed</th>
             <th>Returned</th>
-            <th>Actions</th>
+            <th class="actions-column">Actions</th>
         </tr>
     </thead>
     <tbody>
@@ -19,9 +23,18 @@
             <tr>
                 <td>@borrowing.Student.FirstName @borrowing.Student.LastName</td>
                 <td>@borrowing.Book.Title</td>
-                <td>@borrowing.BorrowDate.ToString("d")</td>
-                <td>
-                    @(borrowing.ReturnDate?.ToString("d") ?? "Not returned")
+                <td data-order="@borrowing.BorrowDate.ToString("s")">
+                    @borrowing.BorrowDate.ToString("d")
+                </td>
+                <td data-order="@(borrowing.ReturnDate?.ToString("s") ?? "")">
+                    @if (borrowing.ReturnDate == null)
+                    {
+                        <span class="badge bg-warning text-dark">Not returned</span>
+                    }
+                    else
+                    {
+                        @borrowing.ReturnDate.Value.ToString("d")
+                    }
                 </td>
                 <td>
                     @if (borrowing.ReturnDate == null)
