@@ -1,0 +1,49 @@
+@{
+    ViewData["Title"] = "Welcome";
+}
+
+<div class="py-5 text-center">
+    <h1 class="display-5 fw-semibold">Welcome to MyLibrary</h1>
+    <p class="lead text-muted col-lg-8 mx-auto">
+        MyLibrary helps library staff manage books and students, record borrowings and returns,
+        and keep track of what is on the shelf.
+    </p>
+
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <div class="alert alert-info d-inline-block">
+            Your account does not have library access yet. Please contact an administrator.
+        </div>
+    }
+    else
+    {
+        <a asp-controller="Account" asp-action="Login" class="btn btn-primary btn-lg px-4">Log in</a>
+    }
+</div>
+
+<div class="row g-4 pb-4">
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0">
+            <div class="card-body">
+                <h2 class="h5">Books</h2>
+                <p class="text-muted mb-0">Keep the catalogue up to date with titles, authors, genres and prices.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0">
+            <div class="card-body">
+                <h2 class="h5">Students</h2>
+                <p class="text-muted mb-0">Manage the students who can borrow books from the library.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0">
+            <div class="card-body">
+                <h2 class="h5">Borrowing</h2>
+                <p class="text-muted mb-0">Record who borrowed which book and mark books as returned.</p>
+            </div>
+        </div>
+    </div>
+</div>

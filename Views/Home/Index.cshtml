@@ -1,8 +1,99 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model MyLibrary.ViewModels.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Dashboard";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <h1 class="mb-0">Dashboard</h1>
+    <div class="d-flex flex-wrap gap-2">
+        <a asp-controller="Borrowings" asp-action="Create" class="btn btn-success">Record a Borrowing</a>
+        @if (User.IsInRole("Admin"))
+        {
+            <a asp-controller="Books" asp-action="Create" class="btn btn-outline-primary">Add New Book</a>
+            <a asp-controller="Students" asp-action="Create" class="btn btn-outline-primary">Add Student</a>
+        }
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3">
+        <div class="card h-100 shadow-sm border-0">
+            <div class="card-body">
+                <div class="text-muted small">Total books</div>
+                <div class="fs-2 fw-semibold">@Model.TotalBooks</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card h-100 shadow-sm border-0">
+            <div class="card-body">
+                <div class="text-muted small">Available</div>
+                <div class="fs-2 fw-semibold text-success">@Model.AvailableBooks</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card h-100 shadow-sm border-0">
+            <div class="card-body">
+                <div class="text-muted small">Currently borrowed</div>
+                <div class="fs-2 fw-semibold">@Model.BorrowedBooks</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card h-100 shadow-sm border-0">
+            <div class="card-body">
+                <div class="text-muted small">Students</div>
+                <div class="fs-2 fw-semibold">@Model.TotalStudents</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <span class="fw-semibold">Recent borrowings</span>
+        <a asp-controller="Borrowings" asp-action="Index">View all (@Model.TotalBorrowings)</a>
+    </div>
+
+    @if (!Model.RecentBorrowings.Any())
+    {
+        <div class="card-body text-muted">No borrowings have been recorded yet.</div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table mb-0 align-middle">
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Book</th>
+                        <th>Borrowed</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.RecentBorrowings)
+                    {
+                        <tr>
+                            <td>@item.StudentName</td>
+                            <td>@item.BookTitle</td>
+                            <td>@item.BorrowDate.ToString("d")</td>
+                            <td>
+                                @if (item.IsReturned)
+                                {
+                                    <span class="badge bg-success">Returned</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-warning text-dark">Not returned</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
 </div>
