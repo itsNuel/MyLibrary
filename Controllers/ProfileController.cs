@@ -58,6 +58,18 @@ namespace MyLibrary.Controllers
             model.UserName = user.UserName ?? string.Empty;
             model.Roles = await _userManager.GetRolesAsync(user);
 
+            // Each email can belong to only one account, because Google login finds users by email.
+            if (!string.IsNullOrWhiteSpace(model.Email))
+            {
+                var emailOwner = await _userManager.FindByEmailAsync(model.Email.Trim());
+
+                if (emailOwner != null && emailOwner.Id != user.Id)
+                {
+                    ModelState.AddModelError(nameof(model.Email),
+                        "This email is already used by another account.");
+                }
+            }
+
             if (!ModelState.IsValid)
             {
                 return View(model);
