@@ -35,6 +35,15 @@ if (!string.IsNullOrWhiteSpace(googleClientId) &&
 }
 
 var app = builder.Build();
+
+// Create the database, or update it to the latest migration, before anything uses it.
+// A new server starts with no library.db, so this builds every table on first run.
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<LibraryContext>();
+    await db.Database.MigrateAsync();
+}
+
 await IdentitySeeder.SeedRolesAsync(app.Services);
 
 if (app.Environment.IsDevelopment())
