@@ -46,10 +46,9 @@ using (var scope = app.Services.CreateScope())
 
 await IdentitySeeder.SeedRolesAsync(app.Services);
 
-if (app.Environment.IsDevelopment())
-{
-    await IdentitySeeder.SeedUsersAsync(app.Services, app.Configuration);
-}
+// Seed the admin and staff accounts from configuration (user secrets locally, environment variables on the server).
+// Passwords are required in Development; elsewhere an account is only created when its password is set.
+await IdentitySeeder.SeedUsersAsync(app.Services, app.Configuration, app.Environment.IsDevelopment());
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())

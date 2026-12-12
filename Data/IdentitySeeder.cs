@@ -33,7 +33,7 @@ namespace MyLibrary.Data
         }
 
         public static async Task SeedUsersAsync(
-            IServiceProvider services, IConfiguration configuration)
+            IServiceProvider services, IConfiguration configuration, bool requirePasswords)
         {
             using var scope = services.CreateScope();
 
@@ -62,13 +62,23 @@ namespace MyLibrary.Data
 
                 if (string.IsNullOrWhiteSpace(password))
                 {
-                    throw new InvalidOperationException(
-                        $"A password for the {role} test account is missing.");
+                    // Locally a missing password is a setup mistake, so stop with a clear error.
+                    // On a live server, no password simply means this account is not created.
+                    if (requirePasswords)
+                    {
+                        throw new InvalidOperationException(
+                            $"A password for the {role} test account is missing.");
+                    }
+
+                    continue;
                 }
+
+                var email = configuration[$"SeedUsers:{role}:Email"];
 
                 var user = new ApplicationUser
                 {
                     UserName = username,
+                    Email = string.IsNullOrWhiteSpace(email) ? null : email.Trim(),
                     FirstName = role,
                     LastName = "User"
                 };
