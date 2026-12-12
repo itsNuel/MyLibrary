@@ -50,6 +50,9 @@ await IdentitySeeder.SeedRolesAsync(app.Services);
 // Passwords are required in Development; elsewhere an account is only created when its password is set.
 await IdentitySeeder.SeedUsersAsync(app.Services, app.Configuration, app.Environment.IsDevelopment());
 
+// Add sample books and students when the database is empty (a no-op if any data exists).
+await SampleDataSeeder.SeedAsync(app.Services);
+
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
