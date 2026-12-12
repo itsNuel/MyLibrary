@@ -1,6 +1,55 @@
 ﻿@{
     ViewData["Title"] = "Privacy Policy";
 }
-<h1>@ViewData["Title"]</h1>
 
-<p>Use this page to detail your site's privacy policy.</p>
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <h1>@ViewData["Title"]</h1>
+        <p class="lead">
+            This page explains what information MyLibrary stores, why it is stored, and who can see it.
+        </p>
+
+        <h2 class="h4 mt-4">Information we store</h2>
+        <h3 class="h6 mt-3">Library staff accounts</h3>
+        <ul>
+            <li>Username, first name and last name</li>
+            <li>Email address and phone number (optional), which you can change on your profile</li>
+            <li>Your password, stored only as a secure hash and never in plain text</li>
+            <li>Your role (Admin or Staff), which controls what you can do in the system</li>
+        </ul>
+
+        <h3 class="h6 mt-3">Google login</h3>
+        <p>
+            If you choose <strong>Log in with Google</strong>, MyLibrary receives your Google email address to find
+            your existing account, and saves a link between that account and your Google login.
+            MyLibrary never sees or stores your Google password.
+        </p>
+
+        <h3 class="h6 mt-3">Students and borrowings</h3>
+        <ul>
+            <li>Student first name, last name and email address</li>
+            <li>Which books each student borrowed, and the borrow and return dates</li>
+        </ul>
+
+        <h2 class="h4 mt-4">Cookies</h2>
+        <p>MyLibrary uses only the cookies it needs to work:</p>
+        <ul>
+            <li><strong>Login cookie:</strong> keeps you signed in while you use the site.</li>
+            <li><strong>Security cookie:</strong> protects forms against cross-site request forgery (CSRF).</li>
+        </ul>
+        <p>No advertising or tracking cookies are used.</p>
+
+        <h2 class="h4 mt-4">Who can see this information</h2>
+        <p>
+            Only signed-in library staff with the Admin or Staff role can view books, students and borrowings.
+            Only Admins can add, edit or delete books and students. Your information is not sold or shared
+            with anyone outside the library.
+        </p>
+
+        <h2 class="h4 mt-4">Your choices</h2>
+        <p>
+            You can view and update your name, email and phone number at any time on
+            <strong>My Profile</strong>. To have your account removed, contact the library administrator.
+        </p>
+    </div>
+</div>
